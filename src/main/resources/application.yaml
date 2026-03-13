@@ -14,6 +14,25 @@ spring:
         options:
           model: gpt-4o-mini
           temperature: 0.9
+#      embedding:
+#        options:
+#          model: text-embedding-3-small
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+    chat:
+      memory:
+        repository:
+          jdbc:
+            initialize-schema: always
+            table-name: chat_memory
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/pgvector-test
+    username: my-user
+    password: pass123
+    driver-class-name: org.postgresql.Driver
+
 logging:
   level:
     org.springframework.ai: DEBUG
