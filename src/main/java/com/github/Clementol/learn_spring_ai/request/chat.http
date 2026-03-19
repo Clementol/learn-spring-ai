@@ -1,0 +1,4 @@
+### Chat
+POST http://localhost:8080/chat?userId=clem123
+
+no
